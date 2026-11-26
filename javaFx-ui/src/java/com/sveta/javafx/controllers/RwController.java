@@ -1,32 +1,26 @@
-package com.sveta.javafx;
+package com.sveta.javafx.controllers;
 
-import com.sveta.TestDataFactory;
-import com.sveta.factory.train.PassengerTrainFactory;
+import com.sveta.javafx.ScheduleStorageFacade;
+import com.sveta.javafx.table.TrainRunFilter;
+import com.sveta.javafx.table.TrainRunView;
+import com.sveta.javafx.table.TrainTableAdapter;
 import com.sveta.route.Directions;
 import com.sveta.route.TrainRun;
-import com.sveta.train.carriage.passenger.PassengerCarriage;
-import com.sveta.train.carriage.passenger.models.SeatType;
-import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import com.sveta.serialization.CoreEntitySerializationException;
+import com.sveta.serialization.CoreState;
+import javafx.scene.control.Alert;
 
 public class RwController {
     @FXML
@@ -41,14 +35,15 @@ public class RwController {
     private DatePicker departureDatePicker;
     @FXML
     private CheckBox specialSeatsCheckBox;
-    @FXML
+
     private Stage infoStage;
     private TrainTableAdapter tableAdapter;
+    private final ScheduleStorageFacade storage = new ScheduleStorageFacade();
 
     @FXML
     private TableView<TrainRun> trainTable;
     @FXML
-    private TableColumn<TrainRun, String> numberColumn;
+    private TableColumn<TrainRun, Integer> numberColumn;
     @FXML
     private TableColumn<TrainRun, String> routeColumn;
     @FXML
@@ -56,7 +51,7 @@ public class RwController {
     @FXML
     private TableColumn<TrainRun, String> departureColumn;
     @FXML
-    private TableColumn<TrainRun, String> freeSeatsColumn;
+    private TableColumn<TrainRun, Integer> freeSeatsColumn;
 
     private final ObservableList<TrainRun> allRuns =
             FXCollections.observableArrayList();
@@ -68,21 +63,20 @@ public class RwController {
     private void initialize() {
         configureCombos();
         configureTable();
-        loadDemoData();
+        loadFromStorage();
     }
 
     private void openInfoWindow() {
         if (infoStage == null) {
-            getInfoStage();
+            createInfoStage();
         }
         infoStage.show();
         infoStage.toFront();
     }
 
-    private void getInfoStage() {
+    private void createInfoStage() {
         infoStage = InfoController.open(
                 root.getScene().getWindow(),
-                filteredRuns,
                 tableAdapter.selectedProperty());
     }
 
@@ -104,7 +98,7 @@ public class RwController {
     private void configureTable() {
         addAdapter();
         tableAdapter.setItems(filteredRuns);
-        tableAdapter.onSelected(run -> openInfoWindow());
+        tableAdapter.onRowDoubleClick(run -> openInfoWindow());
     }
 
     private void addAdapter() {
@@ -113,30 +107,22 @@ public class RwController {
                 typeColumn, departureColumn, freeSeatsColumn);
     }
 
-    private void loadDemoData() {
-        var trainFactory = TestDataFactory.createTrainFactory();
-        addInfoToTrainRunArray(trainFactory);
-    }
-
-    private void addInfoToTrainRunArray(PassengerTrainFactory trainFactory) {
-        for (int i = 0; i < 3; i++) {
-            var carriages = TestDataFactory.createCarriages(
-                    TestDataFactory.createBaseCarriageFactory());
-
-            var train = trainFactory.createTrain(carriages);
-            var baseRun = TestDataFactory.createTrainRun(train);
-
-            allRuns.add(new TrainRun(
-                    baseRun.getTrain(),
-                    baseRun.getRoute(),
-                    baseRun.getDepartureTime().plusHours(i * 2L),
-                    i % 2 == 0
-            ));
+    private void loadFromStorage() {
+        try {
+            CoreState state = storage.load();
+            allRuns.setAll(state.trainRuns());
+        } catch (CoreEntitySerializationException e) {
+            allRuns.clear();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error load");
+            alert.setHeaderText("Can't read schedule");
+            alert.showAndWait();
         }
     }
 
     @FXML
     private void onButtonUpdateAction() {
+        loadFromStorage();
         filteredRuns.setPredicate(currentFilter());
     }
 

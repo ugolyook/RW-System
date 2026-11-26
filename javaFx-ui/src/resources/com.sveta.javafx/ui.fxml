@@ -18,7 +18,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="900.0" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sveta.javafx.RwController">
+<BorderPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="900.0" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sveta.javafx.controllers.RwController">
    <top>
       <VBox prefHeight="200.0" prefWidth="260.0" spacing="8.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER">
          <padding>
@@ -42,7 +42,7 @@
                         <Font size="18.0" />
                      </font>
                      <cursor>
-                        <Cursor fx:constant="HAND" />
+                        <Cursor fx:constant="WAIT" />
                      </cursor>
                   </Button>
                </children>
@@ -65,7 +65,7 @@
                      </cursor></CheckBox>
                   <Button fx:id="resetButton" alignment="TOP_CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#onButtonResetAction" prefHeight="26.0" prefWidth="98.0" style="-fx-background-radius: 12; -fx-background-color: #f2aac1; -fx-border-color: #f2417a; -fx-border-radius: 12;" text="Reset" textAlignment="CENTER">
                      <cursor>
-                        <Cursor fx:constant="HAND" />
+                        <Cursor fx:constant="WAIT" />
                      </cursor></Button>
                </children>
                <effect>
@@ -87,7 +87,7 @@
                      <columns>
                         <TableColumn fx:id="numberColumn" prefWidth="70.0" text="№" />
                         <TableColumn fx:id="routeColumn" prefWidth="260.0" text="Route" />
-                        <TableColumn fx:id="typeColumn" prefWidth="120.0" text="Type" />
+                        <TableColumn fx:id="typeColumn" prefWidth="120.0" sortType="DESCENDING" text="Type" />
                         <TableColumn fx:id="departureColumn" prefWidth="150.0" text="Departure" />
                         <TableColumn fx:id="freeSeatsColumn" prefWidth="131.0" text="Free" />
                      </columns>

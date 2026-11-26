@@ -1,4 +1,4 @@
-package com.sveta.javafx;
+package com.sveta.javafx.table;
 
 import com.sveta.route.TrainRun;
 import com.sveta.train.carriage.passenger.PassengerCarriage;
@@ -16,11 +16,12 @@ public final class TrainRunView {
 
     private static final String EMPTY = "—";
 
-    private TrainRunView() {
-    }
-
     public static String number(TrainRun run) {
         return String.valueOf(run.getTrain().getTrainNumber());
+    }
+
+    public static int numberValue(TrainRun run) {
+        return run.getTrain().getTrainNumber();
     }
 
     public static String route(TrainRun run) {
@@ -59,17 +60,5 @@ public final class TrainRunView {
         return "№ " + number(run) + "\n"
                 + route(run) + "\n"
                 + departure(run) + " · " + typeLabel(run);
-    }
-
-    public static int totalFreeSeats(List<TrainRun> runs) {
-        return runs.stream().mapToInt(TrainRunView::freeSeats).sum();
-    }
-
-    public static String nextDeparture(List<TrainRun> runs) {
-        return runs.stream()
-                .map(TrainRun::getDepartureTime)
-                .min(Comparator.<LocalDateTime>naturalOrder())
-                .map(time -> time.format(TIME))
-                .orElse(EMPTY);
     }
 }

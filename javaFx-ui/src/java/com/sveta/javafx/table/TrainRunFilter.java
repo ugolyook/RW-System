@@ -1,4 +1,4 @@
-package com.sveta.javafx;
+package com.sveta.javafx.table;
 
 import com.sveta.route.TrainRun;
 
