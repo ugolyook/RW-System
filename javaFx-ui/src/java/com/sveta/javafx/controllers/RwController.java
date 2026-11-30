@@ -4,23 +4,26 @@ import com.sveta.javafx.ScheduleStorageFacade;
 import com.sveta.javafx.table.TrainRunFilter;
 import com.sveta.javafx.table.TrainRunView;
 import com.sveta.javafx.table.TrainTableAdapter;
+import com.sveta.javafx.ticket.TicketsController;
 import com.sveta.route.Directions;
 import com.sveta.route.TrainRun;
+import com.sveta.tickets.Ticket;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
-import javafx.stage.Stage;
 import com.sveta.serialization.CoreEntitySerializationException;
 import com.sveta.serialization.CoreState;
-import javafx.scene.control.Alert;
+import javafx.util.Duration;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
 public class RwController {
     @FXML
@@ -36,12 +39,16 @@ public class RwController {
     @FXML
     private CheckBox specialSeatsCheckBox;
 
-    private Stage infoStage;
+    private InfoController.InfoWindow infoWindow;
+    private TicketsController.TicketsWindow ticketsWindow;
     private TrainTableAdapter tableAdapter;
     private final ScheduleStorageFacade storage = new ScheduleStorageFacade();
 
     @FXML
     private TableView<TrainRun> trainTable;
+    @FXML
+    private Label clockLabel;
+    private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
     @FXML
     private TableColumn<TrainRun, Integer> numberColumn;
     @FXML
@@ -61,23 +68,74 @@ public class RwController {
 
     @FXML
     private void initialize() {
+        startClock();
         configureCombos();
         configureTable();
         loadFromStorage();
     }
 
     private void openInfoWindow() {
-        if (infoStage == null) {
-            createInfoStage();
+        if (infoWindow == null) {
+            infoWindow = InfoController.open(
+                    root.getScene().getWindow(),
+                    tableAdapter.selectedProperty(),
+                    this::onTicketPurchased);
         }
-        infoStage.show();
-        infoStage.toFront();
+        infoWindow.stage().show();
+        infoWindow.stage().toFront();
     }
 
-    private void createInfoStage() {
-        infoStage = InfoController.open(
-                root.getScene().getWindow(),
-                tableAdapter.selectedProperty());
+    private void onTicketPurchased(Ticket ticket) {
+        try {
+            storage.save(new ArrayList<>(allRuns));
+        } catch (CoreEntitySerializationException e) {
+            new Alert(Alert.AlertType.ERROR,
+                    "Ticket was given, but troubles with save: " + e.getMessage()).showAndWait();
+        }
+        trainTable.refresh();
+        if (infoWindow != null) infoWindow.controller().refresh();
+        if (ticketsWindow != null) ticketsWindow.controller().refresh();
+    }
+
+    @FXML
+    private void onButtonTicketsAction() {
+        if (ticketsWindow == null) {
+            ticketsWindow = TicketsController.open(
+                    root.getScene().getWindow(),
+                    allRuns,
+                    this::onTicketDeleteRequested);
+        }
+        ticketsWindow.controller().refresh();
+        ticketsWindow.stage().show();
+        ticketsWindow.stage().toFront();
+    }
+
+    private void onTicketDeleteRequested(Ticket ticket) {
+        TrainRun run = ticket.trainRun();
+        if (run == null || !run.removeTicket(ticket)) {
+            return;
+        }
+
+        try {
+            storage.save(new ArrayList<>(allRuns));
+        } catch (CoreEntitySerializationException e) {
+            run.addTicket(ticket);
+            new Alert(Alert.AlertType.ERROR,
+                    "Ticket was deleted, but troubles with save: " + e.getMessage()).showAndWait();
+        }
+
+        trainTable.refresh();
+        if (infoWindow != null) infoWindow.controller().refresh();
+    }
+
+    private void startClock() {
+        Timeline clock = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
+            String currentTime = LocalDateTime.now().format(formatter);
+            clockLabel.setText(currentTime);
+        }));
+
+        clock.setCycleCount(Animation.INDEFINITE);
+        clock.play();
     }
 
     private void configureCombos() {
@@ -124,6 +182,7 @@ public class RwController {
     private void onButtonUpdateAction() {
         loadFromStorage();
         filteredRuns.setPredicate(currentFilter());
+        if (ticketsWindow != null) ticketsWindow.controller().refresh();
     }
 
     @FXML

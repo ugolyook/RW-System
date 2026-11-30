@@ -30,7 +30,7 @@ public class InitScript {
         this.serializer = serializer;
     }
 
-    static void main() {
+    public static void main(String[] args) {
         new InitScript().run();
     }
 

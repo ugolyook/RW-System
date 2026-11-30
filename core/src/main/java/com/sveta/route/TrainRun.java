@@ -50,6 +50,18 @@ public class TrainRun {
                 tickets.size());
     }
 
+    public boolean removeTicket(Ticket ticket) {
+        boolean removed = tickets.remove(ticket);
+        if (removed) {
+            log.info("Ticket removed from TrainRun. Passenger: '{}', Carriage: {}, Seat: №{}, Total tickets on run: {}",
+                    ticket.passengerName(),
+                    ticket.carriage() != null ? ticket.carriage().getClass().getSimpleName() : "N/A",
+                    ticket.seat() != null ? ticket.seat().number() : "N/A",
+                    tickets.size());
+        }
+        return removed;
+    }
+
     public boolean isSeatOccupied(Carriage carriage, Seat seat) {
         if (seat == null) {
             return false;

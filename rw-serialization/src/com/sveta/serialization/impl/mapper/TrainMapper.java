@@ -53,6 +53,7 @@ public class TrainMapper {
                     .seatsLimit(economy.getSeatsLimit())
                     .weight(economy.getKgWeight())
                     .hasBioToilets(economy.isHasBioToilets())
+                    .seats(mapList(economy.getSeats(), SeatMapper::toDto))
                     .build();
             default ->
                     throw new IllegalArgumentException("Unsupported carriage type: " + carriage.getClass().getName());
@@ -87,14 +88,26 @@ public class TrainMapper {
                     .deliveryToTheRoom(d.isDeliveryToTheRoom())
                     .food(d.getFood())
                     .build();
-            case SeatedCarriageSerializationDto s -> SeatedCarriage.builder()
-                    .seatsLimit(s.getSeatsLimit())
-                    .baseCarriageWeightInKg((int) s.getWeight())
-                    .build();
-            case EconomyCarriageSerializationDto e -> EconomyCarriage.builder()
-                    .seatsLimit(e.getSeatsLimit())
-                    .hasBioToilets(e.isHasBioToilets())
-                    .build();
+            case SeatedCarriageSerializationDto s -> {
+                SeatedCarriage seated = SeatedCarriage.builder()
+                        .seatsLimit(s.getSeatsLimit())
+                        .baseCarriageWeightInKg((int) s.getWeight())
+                        .build();
+                if (s.getSeats() != null) {
+                    s.getSeats().stream().map(SeatMapper::toDomain).forEach(seated.getSeats()::add);
+                }
+                yield seated;
+            }
+            case EconomyCarriageSerializationDto e -> {
+                EconomyCarriage economy = EconomyCarriage.builder()
+                        .seatsLimit(e.getSeatsLimit())
+                        .hasBioToilets(e.isHasBioToilets())
+                        .build();
+                if (e.getSeats() != null) {
+                    e.getSeats().stream().map(SeatMapper::toDomain).forEach(economy.getSeats()::add);
+                }
+                yield economy;
+            }
             default -> throw new IllegalArgumentException(
                     "Unsupported carriage DTO: " + carriageDto.getClass().getName()
             );

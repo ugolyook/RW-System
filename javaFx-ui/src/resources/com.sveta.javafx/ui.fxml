@@ -27,24 +27,38 @@
          <children>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #ddbdf0; -fx-border-radius: 14; -fx-background-radius: 16;">
                <children>
-                  <Label alignment="CENTER" prefHeight="39.0" prefWidth="170.0" text="Train schedule" textAlignment="CENTER">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Label>
-                  <TextField fx:id="searchField" alignment="TOP_CENTER" onAction="#onButtonUpdateAction" prefHeight="37.0" prefWidth="244.0" promptText="Search: number or route" style="-fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: grey;">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </TextField>
-                  <Button fx:id="updateButton" alignment="TOP_CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#onButtonUpdateAction" prefHeight="26.0" prefWidth="134.0" style="-fx-border-radius: 12; -fx-background-radius: 12; -fx-background-color: #8af293; -fx-border-color: #186926;" text="Update" textFill="#748df2" wrapText="true">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                     <cursor>
-                        <Cursor fx:constant="WAIT" />
-                     </cursor>
-                  </Button>
+                  <HBox alignment="CENTER" prefHeight="91.0" prefWidth="140.0">
+                     <children>
+                        <Label fx:id="clockLabel" alignment="TOP_CENTER" contentDisplay="CENTER" style="-fx-border-radius: 12; -fx-background-radius: 12; -fx-text-alignment: center;" text="Label" textAlignment="CENTER">
+                           <font>
+                              <Font name="Monospaced Regular" size="26.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="91.0" prefWidth="883.0">
+                     <children>
+                        <HBox prefHeight="91.0" prefWidth="91.0" />
+                        <Label alignment="CENTER" prefHeight="39.0" prefWidth="170.0" text="Train schedule" textAlignment="CENTER">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="searchField" alignment="TOP_CENTER" onAction="#onButtonUpdateAction" prefHeight="37.0" prefWidth="244.0" promptText="Search: number or route" style="-fx-background-radius: 12; -fx-border-radius: 12; -fx-border-color: grey;">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </TextField>
+                        <Button fx:id="updateButton" alignment="TOP_CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#onButtonUpdateAction" prefHeight="26.0" prefWidth="134.0" style="-fx-border-radius: 12; -fx-background-radius: 12; -fx-background-color: #e6ed34; -fx-border-color: #186926;" text="Update" textFill="#748df2" wrapText="true">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                           <cursor>
+                              <Cursor fx:constant="WAIT" />
+                           </cursor>
+                        </Button>
+                     </children>
+                  </HBox>
                </children>
             </HBox>
             <FlowPane alignment="CENTER" columnHalignment="CENTER" hgap="10.0" prefHeight="85.0" prefWidth="1068.0" style="-fx-background-color: #ddbdf0; -fx-background-radius: 12;" vgap="8.0">
@@ -63,9 +77,13 @@
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor></CheckBox>
-                  <Button fx:id="resetButton" alignment="TOP_CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#onButtonResetAction" prefHeight="26.0" prefWidth="98.0" style="-fx-background-radius: 12; -fx-background-color: #f2aac1; -fx-border-color: #f2417a; -fx-border-radius: 12;" text="Reset" textAlignment="CENTER">
+                  <Button fx:id="resetButton" alignment="TOP_CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#onButtonResetAction" prefHeight="26.0" prefWidth="98.0" style="-fx-background-radius: 12; -fx-background-color: #e6ed34; -fx-border-color: #f2417a; -fx-border-radius: 12;" text="Reset" textAlignment="CENTER">
                      <cursor>
                         <Cursor fx:constant="WAIT" />
+                     </cursor></Button>
+                  <Button fx:id="ticketsButton" alignment="TOP_CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#onButtonTicketsAction" prefHeight="26.0" prefWidth="118.0" style="-fx-background-radius: 12; -fx-background-color: #e6ed34; -fx-border-color: #186926; -fx-border-radius: 12;" text="My tickets" textAlignment="CENTER">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
                      </cursor></Button>
                </children>
                <effect>

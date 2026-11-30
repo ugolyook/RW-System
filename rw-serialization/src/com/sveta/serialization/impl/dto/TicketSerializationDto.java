@@ -19,4 +19,5 @@ public class TicketSerializationDto implements SuperSerializationDto {
     private CarriageSerializationDto carriage;
     private SeatSerializationDto seat;
     private BigDecimal price;
+    private Integer carriageIndex;
 }
