@@ -79,7 +79,7 @@ public final class TicketsController {
         bindColumn(routeColumn, this::route);
         bindColumn(departureColumn,
                 ticket -> ticket.trainRun().getDepartureTime().format(DATE_TIME));
-        bindColumn(carriageColumn, this::carriage);
+        bindColumn(carriageColumn, this::getCarriage);
         bindColumn(seatColumn,
                 ticket -> ticket.seat() == null ? null : ticket.seat().number());
         bindColumn(typeColumn,
@@ -141,7 +141,7 @@ public final class TicketsController {
         return "";
     }
 
-    private String carriage(Ticket ticket) {
+    private String getCarriage(Ticket ticket) {
         if (ticket.carriage() == null) {
             return "—";
         }

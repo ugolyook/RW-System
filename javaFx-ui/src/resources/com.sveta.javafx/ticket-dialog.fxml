@@ -10,11 +10,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefWidth="460.0" spacing="10.0"
-      xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.sveta.javafx.ticket.TicketDialogController">
+<VBox prefWidth="460.0" spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sveta.javafx.ticket.TicketDialogController">
     <padding>
-        <Insets top="14.0" right="14.0" bottom="14.0" left="14.0" />
+        <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
     </padding>
     <children>
         <Label fx:id="headerLabel" text="—" wrapText="true">
@@ -23,27 +21,24 @@
             </font>
         </Label>
 
-        <HBox spacing="8.0" alignment="CENTER_LEFT">
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
             <children>
                 <Label minWidth="110.0" prefWidth="110.0" text="Passenger name" />
-                <TextField fx:id="passengerField" promptText="Имя пассажира"
-                           HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                <TextField fx:id="passengerField" maxWidth="1.7976931348623157E308" promptText="Passenger name" HBox.hgrow="ALWAYS" />
             </children>
         </HBox>
 
-        <HBox spacing="8.0" alignment="CENTER_LEFT">
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
             <children>
                 <Label minWidth="110.0" prefWidth="110.0" text="Carriage" />
-                <ComboBox fx:id="carriageBox"
-                          HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                <ComboBox fx:id="carriageBox" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
             </children>
         </HBox>
 
-        <HBox spacing="8.0" alignment="CENTER_LEFT">
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
             <children>
                 <Label minWidth="110.0" prefWidth="110.0" text="Seat type" />
-                <ComboBox fx:id="seatTypeBox"
-                          HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                <ComboBox fx:id="seatTypeBox" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
             </children>
         </HBox>
 
@@ -51,7 +46,7 @@
 
         <ListView fx:id="seatList" prefHeight="220.0" />
 
-        <HBox spacing="8.0" alignment="CENTER_RIGHT">
+        <HBox alignment="CENTER_RIGHT" spacing="8.0">
             <children>
                 <Label text="Price:" />
                 <Label fx:id="priceLabel" text="—">
@@ -62,11 +57,10 @@
             </children>
         </HBox>
 
-        <HBox spacing="8.0" alignment="CENTER_RIGHT">
+        <HBox alignment="CENTER_RIGHT" spacing="8.0">
             <children>
-                <Button text="Cancel" cancelButton="true" onAction="#onCancelAction" />
-                <Button fx:id="buyButton" text="Buy" defaultButton="true"
-                        onAction="#onBuyAction" />
+                <Button cancelButton="true" onAction="#onCancelAction" text="Cancel" />
+                <Button fx:id="buyButton" defaultButton="true" onAction="#onBuyAction" text="Buy" />
             </children>
         </HBox>
     </children>

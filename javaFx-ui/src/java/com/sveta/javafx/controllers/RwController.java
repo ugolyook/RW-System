@@ -8,9 +8,7 @@ import com.sveta.javafx.ticket.TicketsController;
 import com.sveta.route.Directions;
 import com.sveta.route.TrainRun;
 import com.sveta.tickets.Ticket;
-import javafx.animation.Animation;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -19,11 +17,14 @@ import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import com.sveta.serialization.CoreEntitySerializationException;
 import com.sveta.serialization.CoreState;
-import javafx.util.Duration;
 
-import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
 public class RwController {
     @FXML
@@ -128,15 +129,31 @@ public class RwController {
         if (infoWindow != null) infoWindow.controller().refresh();
     }
 
-    private void startClock() {
-        Timeline clock = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
-            String currentTime = LocalDateTime.now().format(formatter);
-            clockLabel.setText(currentTime);
-        }));
+    private final ScheduledExecutorService clockExecutor =
+            Executors.newSingleThreadScheduledExecutor(r -> {
+                Thread thread = new Thread(r, "clock-thread");
+                thread.setDaemon(true);
+                return thread;
+            });
 
-        clock.setCycleCount(Animation.INDEFINITE);
-        clock.play();
+    private ScheduledFuture<?> clockTask;
+
+    private void startClock() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+
+        clockTask = clockExecutor.scheduleAtFixedRate(() -> {
+            String time = LocalTime.now().format(formatter);
+            Platform.runLater(() -> clockLabel.setText(time));
+        }, 0, 1, TimeUnit.SECONDS);
     }
+
+    public void stopClock() {
+        if (clockTask != null) {
+            clockTask.cancel(true);
+        }
+        clockExecutor.shutdownNow();
+    }
+
 
     private void configureCombos() {
         typeComboBox.getItems().setAll(

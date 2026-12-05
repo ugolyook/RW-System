@@ -39,13 +39,20 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 public final class TicketDialogController {
-    @FXML private Label headerLabel;
-    @FXML private TextField passengerField;
-    @FXML private ComboBox<Carriage> carriageBox;
-    @FXML private ComboBox<SeatType> seatTypeBox;
-    @FXML private ListView<SearchResult> seatList;
-    @FXML private Label priceLabel;
-    @FXML private Button buyButton;
+    @FXML
+    private Label headerLabel;
+    @FXML
+    private TextField passengerField;
+    @FXML
+    private ComboBox<Carriage> carriageBox;
+    @FXML
+    private ComboBox<SeatType> seatTypeBox;
+    @FXML
+    private ListView<SearchResult> seatList;
+    @FXML
+    private Label priceLabel;
+    @FXML
+    private Button buyButton;
 
     private final TicketSearchService searchService = new TicketSearchService();
     private final BaseTicketPriceCalculator calculator = new BaseTicketPriceCalculator();
